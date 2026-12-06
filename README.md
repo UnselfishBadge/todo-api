@@ -1,4 +1,4 @@
-# API simples de tarefas
+# Todo API
 
 Uma API pequena feita com FastAPI para criar e organizar tarefas. Os dados ficam na memória: se o servidor for encerrado ou reiniciado, as tarefas são apagadas.
 
