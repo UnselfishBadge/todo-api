@@ -27,7 +27,7 @@ class LaraExplosion(Scene):
         self.play(Transform(subtitle, subtitle2))
 
         # Animação de dor (ela balança)
-        self.play(lara.animate.shake(), run_time=1)
+        self.play(Wiggle(lara, scale_value=1.05, rotation_angle=0.08), run_time=1)
         self.wait(1)
 
         # 3. O Pum
