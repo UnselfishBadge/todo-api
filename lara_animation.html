@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Aventura de Lara</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --fg: #1a202c;
+            --accent: #e53e3e;
+            --beach: #63b3ed;
+            --sand: #f6ad55;
+            --text-highlight: #48bb78;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1a202c;
+                --fg: #f0f4f8;
+            }
+        }
+        :root[data-theme="dark"] {
+            --bg: #1a202c;
+            --fg: #f0f4f8;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        #stage {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            background: linear-gradient(to bottom, var(--beach), var(--sand));
+            border-radius: 12px;
+            overflow: hidden;
+            border: 4px solid var(--fg);
+        }
+
+        #lara {
+            position: absolute;
+            bottom: 100px;
+            left: 350px;
+            width: 100px;
+            height: 200px;
+            transition: transform 0.2s;
+        }
+
+        .head { width: 60px; height: 60px; background: #fbd38d; border-radius: 50%; position: absolute; left: 20px; }
+        .hair { width: 80px; height: 40px; background: #d69e2e; border-radius: 50% 50% 0 0; position: absolute; left: 10px; top: -10px; }
+        .body { width: 60px; height: 100px; background: #e53e3e; border-radius: 10px; position: absolute; top: 60px; left: 20px; }
+
+        #subtitle {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shaking { animation: shake 0.5s infinite; }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(50); opacity: 0; }
+        }
+
+        #explosion {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--accent), orange);
+            border-radius: 50%;
+            display: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stage">
+        <div id="lara">
+            <div class="hair"></div>
+            <div class="head"></div>
+            <div class="body"></div>
+        </div>
+        <div id="subtitle"></div>
+        <div id="explosion"></div>
+    </div>
+
+    <script>
+        const subtitle = document.getElementById('subtitle');
+        const lara = document.getElementById('lara');
+        const explosion = document.getElementById('explosion');
+
+        async function playAnimation() {
+            subtitle.innerText = "Ai... minha barriga...";
+            subtitle.style.opacity = 1;
+            await new Promise(r => setTimeout(r, 2000));
+
+            subtitle.innerText = "Eu não... aguento... mais!";
+            lara.classList.add('shaking');
+            await new Promise(r => setTimeout(r, 2000));
+
+            subtitle.innerText = "PUUUUUUUUM!";
+            subtitle.style.color = "var(--text-highlight)";
+            await new Promise(r => setTimeout(r, 1000));
+
+            lara.style.display = 'none';
+            subtitle.style.display = 'none';
+            explosion.style.display = 'block';
+            explosion.style.animation = 'explode 1s forwards';
+
+            await new Promise(r => setTimeout(r, 1000));
+            explosion.style.display = 'none';
+
+            const final = document.createElement('div');
+            final.style.position = 'absolute';
+            final.style.top = '50%';
+            final.style.left = '50%';
+            final.style.transform = 'translate(-50%, -50%)';
+            final.style.fontSize = '4rem';
+            final.style.color = 'var(--accent)';
+            final.innerText = "KABOOOOOM!";
+            document.getElementById('stage').appendChild(final);
+        }
+
+        window.onload = playAnimation;
+    </script>
+</body>
+</html>
